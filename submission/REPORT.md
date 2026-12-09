@@ -5,7 +5,7 @@
 | Mục | Ghi nhận |
 |---|---|
 | Mode và model thực dùng | _(điền)_ |
-| Lý do chọn ngưỡng trước val | _(điền)_ |
+| Lý do chọn ngưỡng trước val | Giữ các giá trị trong mẫu PREREG. Trên 40 cặp, yêu cầu tăng ròng ít nhất 4 bài (10 điểm phần trăm) và giới hạn tối đa 2 hồi quy để mức tăng ròng không che quá nhiều bài bị hỏng. Số hồi quy ở bài `protected` và số lỗi nghiêm trọng đều phải bằng 0. Giới hạn tăng token 20% để giữ chi phí mỗi tác vụ trong phạm vi chấp nhận được. Với 40 cặp, dùng ngưỡng hiệu quả thực tế để quyết định và báo thêm p-value cùng khoảng tin cậy. Giữ `alpha = 0,10` theo mẫu với kiểm định ý nghĩa thống kê tắt. Yêu cầu smoke 3/3 trước khi đổi bản đang chạy. |
 | Có dùng ứng viên mẫu hoặc sửa tay không | _(điền)_ |
 
 ## Bảng từ bằng chứng
