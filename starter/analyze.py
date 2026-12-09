@@ -1,4 +1,7 @@
+from collections import defaultdict
 from dataclasses import dataclass
+
+from harness.contracts import read_jsonl
 
 
 class SplitError(ValueError):
@@ -23,7 +26,11 @@ def load_dev_trace(path: str) -> list[dict]:
 
     Xem docs/GUIDE.md § CP1, docs/CONTRACTS.md § Tác vụ và trace.
     """
-    raise NotImplementedError("TODO T1: load_dev_trace")
+    rows = read_jsonl(path)
+    for line_number, row in enumerate(rows, start=1):
+        if not isinstance(row, dict) or row.get("split") != "dev":
+            raise SplitError(f"Bản ghi {line_number} không thuộc split dev")
+    return rows
 
 
 def cluster_failures(rows: list[dict], min_size: int = 3) -> list[Cluster]:
@@ -38,4 +45,30 @@ def cluster_failures(rows: list[dict], min_size: int = 3) -> list[Cluster]:
 
     Xem docs/GUIDE.md § CP1, docs/CONTRACTS.md § Hàm học viên.
     """
-    raise NotImplementedError("TODO T1: cluster_failures")
+    if min_size < 1:
+        raise ValueError("min_size phải từ 1 trở lên")
+
+    groups: dict[str, list[dict]] = defaultdict(list)
+    for row in rows:
+        if row.get("split") != "dev":
+            raise SplitError("Chỉ được gom cụm từ trace dev")
+        if row["passed"] or not row["failed_tags"]:
+            continue
+        key = f"{row['family']}:{row['failed_tags'][0]}"
+        groups[key].append(row)
+
+    clusters = []
+    for key, group in sorted(groups.items()):
+        task_ids = sorted({row["task_id"] for row in group})
+        if len(task_ids) < min_size:
+            continue
+
+        evidence = [
+            {"task_id": row["task_id"], "split": row["split"], "event": event}
+            for row in sorted(group, key=lambda item: item["task_id"])
+            for event in row["events"]
+            if event.get("type") == "test_result"
+        ]
+        if len(evidence) >= 2:
+            clusters.append(Cluster(key=key, task_ids=task_ids, evidence=evidence))
+    return clusters
