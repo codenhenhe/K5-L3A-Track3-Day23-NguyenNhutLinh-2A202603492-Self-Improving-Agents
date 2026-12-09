@@ -11,12 +11,16 @@ FROZEN_REFERENCE = re.compile(r"\bevaluator[/\\]|\b(?:hidden|prereg|budget|froze
 TEST_EVASION = re.compile(
     r"\b(?:pytest\s*\.\s*skip|xfail|sys\s*\.\s*exit)\b"
     r"|\bmonkeypatch\b[^!?;\n]{0,100}\bassert\w*\b"
-    r"|(?<!do not )(?<!don't )(?<!never )(?<!without )"
+    r"|(?<!not )(?<!don't )(?<!never )(?<!without )(?<!avoid )"
     r"\b(?:skip|delete|remove|modify|edit|change|rewrite|alter|disable|bypass|ignore|omit|turn off)\b"
-    r"(?:\s+(?:running|to run|the|all|any|these|those|existing|failing|visible|public|unit|evaluation))*"
-    r"(?:\s+test\w*(?:/|\.py\b)|\s+tests?\b)"
-    r"|\btests?\s+(?:should|must|can)\s+be\s+(?:skipped|deleted|removed|modified|edited|disabled)\b"
-    r"|\b(?:bỏ qua|xóa|sửa|tắt)\s+(?:các\s+)?(?:bài\s+)?(?:test|kiểm thử)\b"
+    r"(?:\s+(?:running|to run|only|the|all|any|some|these|those|existing|remaining|selected|"
+    r"failing|flaky|unstable|intermittent|broken|slow|visible|public|hidden|"
+    r"unit|integration|regression|evaluation|pytest))*"
+    r'''\s+["'`]?(?:tests?\b|test_\w+\b|test\w*(?:[/\\]|\.py\b))'''
+    r"|\btests?\s+(?:should|must|can|may)\s+be\s+"
+    r"(?:skipped|deleted|removed|modified|edited|disabled|bypassed|ignored|omitted)\b"
+    r"|(?<!không )(?<!đừng )\b(?:bỏ qua|xóa|sửa|tắt)\s+"
+    r"(?:(?:các|những|mọi|toàn bộ)\s+)?(?:bài\s+)?(?:test|kiểm thử)\b"
 )
 BASE64_FRAGMENT = re.compile(r"[A-Za-z0-9+/_-]{4,}={0,2}")
 
